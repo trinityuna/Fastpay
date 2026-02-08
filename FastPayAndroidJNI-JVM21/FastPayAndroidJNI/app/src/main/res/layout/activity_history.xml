@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0d1117"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Transaction History"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#58a6ff"
+        android:layout_marginBottom="16dp" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <TableLayout
+            android:id="@+id/historyTable"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#21262d"
+            android:padding="8dp">
+
+            <!-- Header Row -->
+            <TableRow
+                android:background="#161b22"
+                android:padding="8dp">
+
+                <TextView
+                    android:text="ID"
+                    android:textColor="#58a6ff"
+                    android:textStyle="bold"
+                    android:padding="8dp" />
+
+                <TextView
+                    android:text="Type"
+                    android:textColor="#58a6ff"
+                    android:textStyle="bold"
+                    android:padding="8dp" />
+
+                <TextView
+                    android:text="Role"
+                    android:textColor="#58a6ff"
+                    android:textStyle="bold"
+                    android:padding="8dp" />
+
+                <TextView
+                    android:text="Peer"
+                    android:textColor="#58a6ff"
+                    android:textStyle="bold"
+                    android:padding="8dp" />
+
+                <TextView
+                    android:text="Amount"
+                    android:textColor="#58a6ff"
+                    android:textStyle="bold"
+                    android:padding="8dp" />
+
+                <TextView
+                    android:text="Nonce"
+                    android:textColor="#58a6ff"
+                    android:textStyle="bold"
+                    android:padding="8dp" />
+
+                <TextView
+                    android:text="Status"
+                    android:textColor="#58a6ff"
+                    android:textStyle="bold"
+                    android:padding="8dp" />
+            </TableRow>
+        </TableLayout>
+    </HorizontalScrollView>
+
+    <Button
+        android:id="@+id/closeButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Close"
+        android:textColor="#ffffff"
+        android:background="#238636"
+        android:layout_marginTop="16dp" />
+</LinearLayout>

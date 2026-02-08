@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FastPay</string>
+    <string name="phone_hint">e.g. 9876543210</string>
+    <string name="server_url_hint">e.g. http://localhost:8000 (optional)</string>
+</resources>

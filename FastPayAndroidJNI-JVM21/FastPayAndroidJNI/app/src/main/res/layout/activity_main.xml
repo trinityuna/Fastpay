@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0d1117"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="16dp">
+
+            <ImageView
+                android:id="@+id/logoImageView"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:src="@drawable/logo"
+                android:contentDescription="FastPay Logo" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="FastPay"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#58a6ff" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Online ↔ Online  |  Offline ↔ Offline"
+                    android:textSize="12sp"
+                    android:textColor="#8b949e" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Identity Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#21262d"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your identity (phone → public key)"
+                android:textColor="#58a6ff"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Phone number:"
+                android:textColor="#e6edf3"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/phoneNumberEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="e.g. 9876543210"
+                android:inputType="phone"
+                android:background="#161b22"
+                android:textColor="#e6edf3"
+                android:textColorHint="#8b949e"
+                android:padding="12dp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Public key (hash):"
+                android:textColor="#e6edf3"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/publicKeyLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="(Enter phone to generate)"
+                android:textColor="#8b949e"
+                android:textSize="11sp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Server URL:"
+                android:textColor="#e6edf3"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/serverUrlEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="e.g. http://localhost:8000 (optional)"
+                android:inputType="textUri"
+                android:background="#161b22"
+                android:textColor="#e6edf3"
+                android:textColorHint="#8b949e"
+                android:padding="12dp" />
+        </LinearLayout>
+
+        <!-- Mode Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/onlineButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Online"
+                android:textColor="#ffffff"
+                android:background="#238636"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/offlineButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Offline"
+                android:textColor="#ffffff"
+                android:background="#238636" />
+        </LinearLayout>
+
+        <!-- Online Panel -->
+        <LinearLayout
+            android:id="@+id/onlinePanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#21262d"
+            android:padding="16dp"
+            android:visibility="visible">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Online Mode"
+                android:textColor="#58a6ff"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Receive Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Receive (emit key)"
+                android:textColor="#e6edf3"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Emit ultrasound: header + your public key. Sender captures 2x and extracts key."
+                android:textColor="#8b949e"
+                android:textSize="12sp"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/emitButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Start emitting ultrasound"
+                android:textColor="#ffffff"
+                android:background="#238636"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Send Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Send (capture &amp; pay)"
+                android:textColor="#e6edf3"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Amount:"
+                android:textColor="#e6edf3"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/onlineAmountEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Amount"
+                android:inputType="numberDecimal"
+                android:background="#161b22"
+                android:textColor="#e6edf3"
+                android:textColorHint="#8b949e"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/captureButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Start listening (mic 2x)"
+                android:textColor="#ffffff"
+                android:background="#238636"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/submitButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Initiate transaction (will ask UPI PIN)"
+                android:textColor="#ffffff"
+                android:background="#1f6feb"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/onlineNonceLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nonce: (will be set when listening)"
+                android:textColor="#8b949e"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Offline Panel -->
+        <LinearLayout
+            android:id="@+id/offlinePanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#21262d"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Offline Mode"
+                android:textColor="#58a6ff"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Send Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Send (sign transaction)"
+                android:textColor="#e6edf3"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <EditText
+                android:id="@+id/offlineSenderEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Sender ID"
+                android:background="#161b22"
+                android:textColor="#e6edf3"
+                android:textColorHint="#8b949e"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp" />
+
+            <EditText
+                android:id="@+id/offlineReceiverEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Receiver ID"
+                android:background="#161b22"
+                android:textColor="#e6edf3"
+                android:textColorHint="#8b949e"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp" />
+
+            <EditText
+                android:id="@+id/offlineAmountEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Amount"
+                android:inputType="numberDecimal"
+                android:background="#161b22"
+                android:textColor="#e6edf3"
+                android:textColorHint="#8b949e"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/signButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sign transaction"
+                android:textColor="#ffffff"
+                android:background="#238636"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Receive Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Receive (verify)"
+                android:textColor="#e6edf3"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/verifyButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Verify and sign receipt"
+                android:textColor="#ffffff"
+                android:background="#1f6feb" />
+        </LinearLayout>
+
+        <!-- History Button -->
+        <Button
+            android:id="@+id/historyButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="View Transaction History"
+            android:textColor="#58a6ff"
+            android:background="#21262d"
+            android:layout_marginTop="16dp" />
+    </LinearLayout>
+</ScrollView>
